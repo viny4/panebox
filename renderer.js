@@ -1858,6 +1858,7 @@ function bindSettingsControls() {
   bindSwitch('set-badges', 'showBadges', refreshBadges);
   bindSwitch('set-hibernate', 'hibernateEnabled');
   bindSwitch('set-tray', 'closeToTray');
+  bindSwitch('set-start-minimized', 'startMinimized');
   bindSwitch('set-updates', 'checkForUpdates');
   $('set-ontop').addEventListener('change', (e) => {
     settings().alwaysOnTop = e.target.checked;
@@ -1898,6 +1899,7 @@ function fillSettingsForm() {
   $('set-hibernate-mins').value = s.hibernateAfterMinutes || 10;
   $('set-ontop').checked = !!s.alwaysOnTop;
   $('set-tray').checked = s.closeToTray !== false;
+  $('set-start-minimized').checked = !!s.startMinimized;
   $('set-title').value = s.windowTitle || 'Panebox';
   $('set-updates').checked = s.checkForUpdates !== false;
 }
