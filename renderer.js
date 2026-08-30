@@ -20,13 +20,7 @@ const $ = (id) => document.getElementById(id);
  * per service and off by default, because lying about the browser can equally
  * well break a site that adapts to it.
  */
-const USER_AGENTS = {
-  '': 'Default (Chrome)',
-  'Mozilla/5.0 (Macintosh; Intel Mac OS X 14.7; rv:133.0) Gecko/20100101 Firefox/133.0':
-    'Firefox — try this if Google blocks sign-in',
-  'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.1 Safari/605.1.15':
-    'Safari',
-};
+const USER_AGENTS = window.USER_AGENT_PRESETS.forPlatform(window.panebox.platform);
 
 /** At most one title-derived alert per service per minute. */
 const ACTIVITY_ALERT_COOLDOWN_MS = 60_000;
