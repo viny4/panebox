@@ -93,24 +93,6 @@
         <button id="find-close" class="nav-btn" title="Close" aria-label="Close find bar">✕</button>
       </div>
 
-      <div id="signin-block" hidden>
-        <div class="block-card">
-          <h3>Google won't sign you in from here</h3>
-          <p>
-            Google refuses sign-in from apps that embed a browser — every app like
-            Panebox, not just this one. It is their policy and there is no way around it.
-          </p>
-          <p class="block-alt">
-            Most services offer <strong>email sign-in</strong> beside the Google button,
-            and that works normally here. Google's own services need a real browser.
-          </p>
-          <div class="button-row">
-            <button id="block-open-browser" class="btn-primary">Open in my browser</button>
-            <button id="block-back" class="btn-secondary">Go back</button>
-          </div>
-        </div>
-      </div>
-
       <div id="view-wrap">
         <section id="view-container"></section>
 
@@ -296,7 +278,7 @@
         <select id="svc-session"><option value="isolated">Isolated</option><option value="shared">Shared</option></select>
       </div>
       <div class="setting-row">
-        <div><strong>Identify as</strong><span>Change if a site refuses to work. Google blocks sign-in from apps like this &mdash; Firefox usually gets through.</span></div>
+        <div><strong>Identify as</strong><span>Change only if a site does not work with the default Electron Chromium identity.</span></div>
         <select id="svc-useragent"></select>
       </div>
       <div class="setting-block">

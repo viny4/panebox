@@ -26,12 +26,6 @@ const { isNewer, parseRepo } = require('./lib/version');
 const WEBVIEW_PRELOAD = path.join(__dirname, 'webview-preload.js');
 const ASSETS = path.join(__dirname, 'assets');
 
-// A modern desktop Chrome UA. Several services (Slack, WhatsApp, Teams) gate
-// features on this and will show a "browser not supported" wall otherwise.
-const USER_AGENT =
-  'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 ' +
-  '(KHTML, like Gecko) Chrome/128.0.0.0 Safari/537.36';
-
 // Must run before anything reads the name or userData path. When running from
 // source the macOS Dock still shows "Electron" — that label comes from the
 // Electron binary's own bundle, and only a packaged build can change it.
@@ -98,8 +92,6 @@ function showWindow() {
  * Electron creates lazily as webviews attach.
  */
 function applySessionDefaults(sess) {
-  sess.setUserAgent(USER_AGENT);
-
   // macOS uses the OS-provided spellchecker and ignores this call.
   if (process.platform !== 'darwin') {
     const languages = store.get('settings.spellcheckLanguages') || ['en-US'];
@@ -615,14 +607,15 @@ ipcMain.handle('pb:metrics', (_e, entries) => {
 /**
  * Per-service user agent.
  *
- * Set on the session rather than the <webview> attribute so that popups opened
- * from that service — sign-in windows especially — inherit it too. A webview
- * attribute would only cover the webview itself.
+ * Explicit overrides are set on the session so popups opened from that service
+ * inherit them too. Clearing an override restores Electron's native fallback;
+ * keeping its platform and Chromium version internally consistent is required
+ * for authentication providers that reject stale or contradictory identities.
  */
 ipcMain.handle('pb:session:userAgent', (_e, { partition, userAgent }) => {
   try {
     const sess = session.fromPartition(partition);
-    sess.setUserAgent(userAgent || USER_AGENT);
+    sess.setUserAgent(userAgent || app.userAgentFallback);
     return true;
   } catch {
     return false;
